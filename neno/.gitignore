@@ -1,0 +1,14 @@
+# Preview & local caches
+snapshots/
+.thumbnails/
+.waveform-cache/
+node_modules/
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+
+# OS
+.DS_Store
