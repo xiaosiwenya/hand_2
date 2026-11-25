@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face { font-family: "Noto Serif SC"; font-style: normal; font-weight: 900; font-display: block; src: url("assets/fonts/NotoSerifSC-900.woff2") format("woff2"); }
+        #root { position: absolute; inset: 0; pointer-events: none; }
+        .cap { position: absolute; left: 0; right: 0; bottom: 48px; height: 86px; display: flex; align-items: center; justify-content: center; }
+        .cap-paper {
+          display: block; opacity: 0; white-space: nowrap;
+          font-family: "Noto Serif SC", serif; font-weight: 900; font-size: 38px; line-height: 54px; letter-spacing: 0.04em;
+          color: #161a18; background: #f3eee2; padding: 12px 32px 14px;
+          border-bottom: 5px solid #00c886;
+          box-shadow: 0 8px 22px rgba(6, 10, 8, 0.52);
+          clip-path: polygon(0.6% 6%, 12% 0%, 31% 4%, 52% 1%, 73% 5%, 91% 0%, 99.4% 7%, 100% 52%, 98.8% 94%, 82% 100%, 61% 96%, 40% 100%, 18% 95%, 1.4% 100%, 0% 48%);
+        }
+      </style>
+      <div data-hf-id="hf-ncap" id="root" data-composition-id="captions" data-width="1080" data-height="1080" data-duration="14.0">
+        <div data-hf-id="hf-nl01" id="captions-line-1" class="cap"><span data-hf-id="hf-nt01" id="captions-text-1" class="cap-paper" style="transform: rotate(-0.62deg)">还在等传统数据库慢吞吞克隆？</span></div>
+        <div data-hf-id="hf-nl02" id="captions-line-2" class="cap"><span data-hf-id="hf-nt02" id="captions-text-2" class="cap-paper" style="transform: rotate(0.36deg)">换上 Neon，把 Postgres 做成无服务器</span></div>
+        <div data-hf-id="hf-nl03" id="captions-line-3" class="cap"><span data-hf-id="hf-nt03" id="captions-text-3" class="cap-paper" style="transform: rotate(-0.40deg)">一拉秒开分支，像 Git 一样管数据</span></div>
+        <div data-hf-id="hf-nl04" id="captions-line-4" class="cap"><span data-hf-id="hf-nt04" id="captions-text-4" class="cap-paper" style="transform: rotate(0.48deg)">流量一到弹性扩容，闲置自动归零</span></div>
+        <div data-hf-id="hf-nl05" id="captions-line-5" class="cap"><span data-hf-id="hf-nt05" id="captions-text-5" class="cap-paper" style="transform: rotate(-0.24deg)">每条分支独立核验，随时秒级回滚</span></div>
+        <div data-hf-id="hf-nl06" id="captions-line-6" class="cap"><span data-hf-id="hf-nt06" id="captions-text-6" class="cap-paper" style="transform: rotate(0.42deg)">在满桌昂贵闲置的传统实例里</span></div>
+        <div data-hf-id="hf-nl07" id="captions-line-7" class="cap"><span data-hf-id="hf-nt07" id="captions-text-7" class="cap-paper" style="transform: rotate(-0.18deg)">Neon，让你的 Postgres 真正立起来</span></div>
+      </div>
+      <script>
+        (function () {
+          var CUES = [[0.0,2.0],[2.1,3.9],[4.0,6.2],[6.3,8.3],[8.4,10.3],[10.4,12.2],[12.3,14.0]];
+          var tl = gsap.timeline({ paused: true });
+          CUES.forEach(function (c, i) {
+            var el = document.getElementById("captions-text-" + (i + 1));
+            tl.fromTo(el, { opacity: 0, y: 14, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.18, ease: "steps(3)" }, c[0]);
+            tl.to(el, { opacity: 0, duration: 0.1, ease: "steps(2)" }, Math.max(c[0] + 0.25, c[1] - 0.1));
+          });
+          window.__timelines = window.__timelines || {};
+          window.__timelines["captions"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>
